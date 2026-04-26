@@ -12,8 +12,15 @@ $repoFullName = "$Owner/$Repo"
 
 gh auth status | Out-Null
 
-if (-not (git remote get-url origin 2>$null)) {
-    gh repo create $repoFullName --public --source . --remote origin --push
+$origin = git remote get-url origin 2>$null
+if (-not $origin) {
+    gh repo view $repoFullName *> $null
+    if ($LASTEXITCODE -eq 0) {
+        git remote add origin "https://github.com/$repoFullName.git"
+        git push -u origin main
+    } else {
+        gh repo create $repoFullName --public --source . --remote origin --push
+    }
 } else {
     git push -u origin main
 }
