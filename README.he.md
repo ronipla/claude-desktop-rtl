@@ -26,7 +26,7 @@ Claude Desktop RTL מפעיל את Claude Desktop עם תיקון RTL/BiDi לט�
 
 ```text
 dist/ClaudeDesktopRTL.exe
-SHA256: A22FC1CADD415D33D6DEFEB354E44E08CA302FDC89A222484450818CA0370040
+SHA256: F17A52740B1C313382484A61220BA25D73EA6C2DACD5DC1A23F999E0BFCB0BF9
 ```
 
 ייתכן ש־Windows יציג אזהרת SmartScreen כי הקובץ עדיין לא חתום בחתימת קוד.
@@ -61,7 +61,7 @@ claude-rtl reset
 
 - Windows.
 - Claude Desktop מותקן מקומית.
-- Visual Studio Build Tools 2019 עם `ml64.exe`, `link.exe`, ו־Windows SDK `rc.exe`.
+- Visual Studio Build Tools 2019 ומעלה עם `ml64.exe`, `link.exe`, ו־Windows SDK `rc.exe`.
 - PowerShell 7 מומלץ. Windows PowerShell משמש fallback.
 - 7-Zip/tar נדרש רק לבניית חבילת NPM.
 

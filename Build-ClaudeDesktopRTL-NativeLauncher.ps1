@@ -7,6 +7,67 @@ $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 $dist = Join-Path $root "dist"
 $build = Join-Path $root "build-native-launcher"
+$programFiles = if ($env:ProgramFiles) { $env:ProgramFiles } else { [Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles) }
+$programFilesX86 = if (${env:ProgramFiles(x86)}) { ${env:ProgramFiles(x86)} } else { [Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFilesX86) }
+if (-not $programFiles) {
+    $programFiles = "C:\Program Files"
+}
+if (-not $programFilesX86) {
+    $programFilesX86 = "C:\Program Files (x86)"
+}
+
+function Find-VcVars {
+    $candidates = New-Object System.Collections.Generic.List[string]
+
+    $vswhere = Join-Path $script:programFilesX86 "Microsoft Visual Studio\Installer\vswhere.exe"
+    if (Test-Path $vswhere) {
+        $found = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find "VC\Auxiliary\Build\vcvars64.bat" 2>$null
+        foreach ($item in $found) {
+            if ($item) {
+                $candidates.Add($item)
+            }
+        }
+    }
+
+    $knownRoots = @(
+        (Join-Path $script:programFilesX86 "Microsoft Visual Studio\2019\BuildTools"),
+        (Join-Path $script:programFilesX86 "Microsoft Visual Studio\2019\Community"),
+        (Join-Path $script:programFilesX86 "Microsoft Visual Studio\2019\Professional"),
+        (Join-Path $script:programFilesX86 "Microsoft Visual Studio\2019\Enterprise"),
+        (Join-Path $script:programFiles "Microsoft Visual Studio\2022\BuildTools"),
+        (Join-Path $script:programFiles "Microsoft Visual Studio\2022\Community"),
+        (Join-Path $script:programFiles "Microsoft Visual Studio\2022\Professional"),
+        (Join-Path $script:programFiles "Microsoft Visual Studio\2022\Enterprise")
+    )
+
+    foreach ($knownRoot in $knownRoots) {
+        $candidates.Add((Join-Path $knownRoot "VC\Auxiliary\Build\vcvars64.bat"))
+    }
+
+    foreach ($candidate in $candidates) {
+        if (Test-Path $candidate) {
+            return (Resolve-Path $candidate).Path
+        }
+    }
+
+    throw "vcvars64.bat not found. Install Visual Studio Build Tools with C++ build tools."
+}
+
+function Find-RcExe {
+    $sdkRoot = Join-Path $script:programFilesX86 "Windows Kits\10\bin"
+    if (Test-Path $sdkRoot) {
+        $candidate = Get-ChildItem -LiteralPath $sdkRoot -Recurse -Filter rc.exe -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -like "*\x64\rc.exe" } |
+            Sort-Object FullName -Descending |
+            Select-Object -First 1
+
+        if ($candidate) {
+            return $candidate.FullName
+        }
+    }
+
+    throw "rc.exe not found. Install the Windows 10/11 SDK."
+}
 
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
 if (Test-Path $build) {
@@ -18,14 +79,8 @@ if (Test-Path $build) {
 }
 New-Item -ItemType Directory -Force -Path $build | Out-Null
 
-$vcvars = "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
-$rc = "C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\x64\rc.exe"
-if (-not (Test-Path $vcvars)) {
-    throw "vcvars64.bat not found."
-}
-if (-not (Test-Path $rc)) {
-    throw "rc.exe not found."
-}
+$vcvars = Find-VcVars
+$rc = Find-RcExe
 
 $cmd = @"
 call "$vcvars"
