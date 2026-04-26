@@ -32,6 +32,7 @@ $notes = ".\docs\RELEASE_NOTES_v0.1.0.md"
 
 gh release view $Version --repo $repoFullName *> $null
 if ($LASTEXITCODE -eq 0) {
+    gh release edit $Version --repo $repoFullName --notes-file $notes
     gh release upload $Version $exe $tgz $checksums --repo $repoFullName --clobber
 } else {
     gh release create $Version $exe $tgz $checksums --repo $repoFullName --title "Claude Desktop RTL $Version" --notes-file $notes
