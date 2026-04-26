@@ -9,6 +9,7 @@ In scope:
 - ASAR patcher.
 - EXE integrity resource patcher.
 - NPM CLI wrapper.
+- Experimental macOS NPM runner.
 
 Out of scope:
 
@@ -16,7 +17,7 @@ Out of scope:
 - Anthropic account security.
 - Windows package manager security.
 - Browser/session storage owned by Claude Desktop.
-- macOS packaging, which is not implemented in this MVP.
+- Production macOS packaging, signing, and notarization.
 
 ## Assumptions
 
@@ -43,12 +44,14 @@ Out of scope:
 | Runner to official Claude package | Runner reads/copies from `WindowsApps`. | It trusts the installed Claude package. |
 | Runner to copied Claude app | Runner modifies copied ASAR and EXE resource. | Integrity must match or Electron refuses to load. |
 | Runner to scheduled task | Runner creates a current-user scheduled task. | Task command must stay constrained to copied Claude path. |
+| macOS runner to `~/Applications` | Runner copies and patches `Claude.app` under the user's home directory. | Same-user tampering and Gatekeeper behavior must be considered. |
 
 ## Entry Points
 
 - `ClaudeDesktopRTL.exe`
 - `ClaudeDesktopRTL-Portable.ps1`
 - `claude-rtl` NPM CLI
+- `macos/claude-desktop-rtl-mac.js`
 - Desktop shortcut `Claude Desktop RTL.lnk`
 - Build scripts
 
@@ -155,10 +158,30 @@ Recommended controls:
 - Add CI fixtures for new Claude versions where legally possible.
 - Add a clear error message when unsupported.
 
+### T7: macOS Gatekeeper or ad-hoc signing failure
+
+Impact: Medium for reliability and user trust.
+
+Likelihood: Medium until real Mac validation and Developer ID signing are added.
+
+Existing controls:
+
+- macOS is documented as experimental.
+- The official `Claude.app` is copied, not modified in place.
+- The runner logs to `~/Library/Application Support/ClaudeDesktopRTL/ClaudeDesktopRTL.log`.
+
+Recommended controls:
+
+- Test on real Apple Silicon hardware.
+- Sign with Apple Developer ID.
+- Notarize the `.app`/`.dmg`.
+- Publish a separate macOS security review before broad distribution.
+
 ## Highest Priority Security Work
 
 1. Code signing for `ClaudeDesktopRTL.exe`.
 2. Publish checksums and release provenance.
 3. Add embedded payload hash verification.
 4. Add clean-room test VM release verification.
-5. Add a security advisory policy in GitHub.
+5. Add Apple Developer ID signing and notarization before production macOS distribution.
+6. Add a security advisory policy in GitHub.

@@ -9,6 +9,8 @@
   },
   "files": [
     "bin",
+    "lib",
+    "macos",
     "windows",
     "README.md"
   ],

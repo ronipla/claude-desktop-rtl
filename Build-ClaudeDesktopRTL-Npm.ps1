@@ -11,6 +11,8 @@ $tmp = Join-Path $dist "npm-pack-temp"
 $tgz = Join-Path $dist "claude-desktop-rtl-0.1.0.tgz"
 
 New-Item -ItemType Directory -Force -Path (Join-Path $packageRoot "windows") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $packageRoot "macos") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $packageRoot "lib") | Out-Null
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
 
 Copy-Item (Join-Path $root "ClaudeDesktopRTL-Portable.ps1") (Join-Path $packageRoot "windows\ClaudeDesktopRTL-Portable.ps1") -Force
@@ -31,6 +33,8 @@ New-Item -ItemType Directory -Force -Path (Join-Path $tmp "package") | Out-Null
 Copy-Item (Join-Path $packageRoot "package.json") (Join-Path $tmp "package\package.json") -Force
 Copy-Item (Join-Path $packageRoot "README.md") (Join-Path $tmp "package\README.md") -Force
 Copy-Item (Join-Path $packageRoot "bin") (Join-Path $tmp "package\bin") -Recurse -Force
+Copy-Item (Join-Path $packageRoot "lib") (Join-Path $tmp "package\lib") -Recurse -Force
+Copy-Item (Join-Path $packageRoot "macos") (Join-Path $tmp "package\macos") -Recurse -Force
 Copy-Item (Join-Path $packageRoot "windows") (Join-Path $tmp "package\windows") -Recurse -Force
 
 if (Test-Path $tgz) {

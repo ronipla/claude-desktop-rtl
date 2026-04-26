@@ -1,0 +1,55 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    name: Windows build
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build artifacts
+        shell: pwsh
+        run: .\Build-ClaudeDesktopRTL-All.ps1
+
+      - name: Verify artifacts
+        shell: pwsh
+        run: |
+          Get-Item .\dist\ClaudeDesktopRTL.exe
+          Get-Item .\dist\claude-desktop-rtl-0.1.0.tgz
+          Get-FileHash .\dist\ClaudeDesktopRTL.exe -Algorithm SHA256
+          Get-FileHash .\dist\claude-desktop-rtl-0.1.0.tgz -Algorithm SHA256
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-desktop-rtl-windows
+          path: |
+            dist/ClaudeDesktopRTL.exe
+            dist/claude-desktop-rtl-0.1.0.tgz
+            dist/CHECKSUMS.txt
+
+  npm-package:
+    name: NPM package smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate package metadata
+        working-directory: npm-package/claude-desktop-rtl
+        run: |
+          node ./bin/claude-desktop-rtl.js --version
+          npm pack --dry-run

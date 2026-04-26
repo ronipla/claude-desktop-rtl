@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build artifacts
+        shell: pwsh
+        run: .\Build-ClaudeDesktopRTL-All.ps1
+
+      - name: Write checksums
+        shell: pwsh
+        run: |
+          $exe = Get-FileHash .\dist\ClaudeDesktopRTL.exe -Algorithm SHA256
+          $tgz = Get-FileHash .\dist\claude-desktop-rtl-0.1.0.tgz -Algorithm SHA256
+          "$($exe.Hash)  ClaudeDesktopRTL.exe" | Set-Content .\dist\CHECKSUMS.txt -Encoding ASCII
+          "$($tgz.Hash)  claude-desktop-rtl-0.1.0.tgz" | Add-Content .\dist\CHECKSUMS.txt -Encoding ASCII
+
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}" } else { "manual-${{ github.run_number }}" }
+          gh release create $tag `
+            .\dist\ClaudeDesktopRTL.exe `
+            .\dist\claude-desktop-rtl-0.1.0.tgz `
+            .\dist\CHECKSUMS.txt `
+            --title "Claude Desktop RTL $tag" `
+            --notes-file .\docs\RELEASE_NOTES_v0.1.0.md

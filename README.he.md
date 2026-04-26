@@ -1,6 +1,6 @@
 # Claude Desktop RTL
 
-Claude Desktop RTL הוא MVP ל־Windows שמפעיל את Claude Desktop עם תיקון RTL/BiDi לטקסט עברי שמשולב עם אנגלית.
+Claude Desktop RTL מפעיל את Claude Desktop עם תיקון RTL/BiDi לטקסט עברי שמשולב עם אנגלית.
 
 זה לא מוצר של Anthropic ולא קשור רשמית ל־Anthropic. הכלי לא כולל את Claude Desktop עצמו ולא משנה את ההתקנה הרשמית ב־`C:\Program Files\WindowsApps`.
 
@@ -26,7 +26,7 @@ Claude Desktop RTL הוא MVP ל־Windows שמפעיל את Claude Desktop עם 
 
 ```text
 dist/ClaudeDesktopRTL.exe
-SHA256: B60C47129F1573B3F3BC6D2324B75F908EFF38051239A77920D8C2B6C5B9130C
+SHA256: A22FC1CADD415D33D6DEFEB354E44E08CA302FDC89A222484450818CA0370040
 ```
 
 ייתכן ש־Windows יציג אזהרת SmartScreen כי הקובץ עדיין לא חתום בחתימת קוד.
@@ -42,7 +42,7 @@ claude-rtl run
 
 אחרי פרסום ל־npm:
 
-```powershell
+```bash
 npx claude-desktop-rtl run
 ```
 
@@ -102,10 +102,24 @@ claude-rtl reset
 
 ההתקנה הרשמית של Claude לא משתנה.
 
+## MVP ניסיוני ל־macOS
+
+חבילת ה־NPM כוללת עכשיו runner ניסיוני ל־macOS:
+
+```bash
+npx claude-desktop-rtl run
+```
+
+ב־macOS הוא מנסה להעתיק את `Claude.app` אל `~/Applications/Claude Desktop RTL.app`, להזריק תיקון ל־`Contents/Resources/app.asar`, לבצע ad-hoc signing, ואז לפתוח את העותק.
+
+זה עדיין לא נבדק על Mac אמיתי. פרטים: [docs/MACOS.md](docs/MACOS.md).
+
 ## מסמכים נוספים
 
 - English README: [README.md](README.md)
 - ארכיטקטורה: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- הפצה: [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md)
+- macOS: [docs/MACOS.md](docs/MACOS.md)
 - בדיקות: [docs/TESTING.md](docs/TESTING.md)
 - אבטחה: [docs/SECURITY.md](docs/SECURITY.md)
 - מודל איומים: [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md)
@@ -113,8 +127,8 @@ claude-rtl reset
 
 ## מגבלות כרגע
 
-- כרגע זה MVP ל־Windows בלבד.
+- גרסת Windows EXE נבדקה. מסלול macOS דרך NPM הוא ניסיוני ועדיין לא נבדק על Mac אמיתי.
 - ה־EXE עדיין לא חתום.
 - MSI עדיין לא נבנה.
-- macOS דורש מימוש נפרד בגלל Gatekeeper, signing, quarantine ומבנה `.app`.
+- גרסת macOS מסודרת כ־`.app`/`.dmg` עדיין תדרוש Developer ID signing ו־notarization.
 - התיקון תלוי במבנה הפנימי הנוכחי של Claude Desktop. אם Claude ישנו את ה־ASAR/build הפנימי, ייתכן שיהיה צריך לעדכן את הפאצ׳.

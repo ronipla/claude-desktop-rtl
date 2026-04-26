@@ -1,11 +1,19 @@
 # Claude Desktop RTL
 
-Run Claude Desktop on Windows with an injected RTL/BiDi rendering fix for Hebrew mixed with English.
+Run Claude Desktop with an injected RTL/BiDi rendering fix for Hebrew mixed with English.
 
-This package does not modify the official Claude Desktop installation. It creates a patched copy under:
+This package does not modify the official Claude Desktop installation.
+
+On Windows it creates a patched copy under:
 
 ```text
 %LOCALAPPDATA%\ClaudeDesktopRTL\Claude-Injected
+```
+
+On macOS it uses an experimental runner that copies `Claude.app` to:
+
+```text
+~/Applications/Claude Desktop RTL.app
 ```
 
 ## Usage
@@ -32,4 +40,6 @@ claude-rtl reset     Remove the injected copy so it is rebuilt next run
 
 ## Notes
 
-The current MVP supports Windows. macOS needs a separate `.app`/`.dmg` build because Gatekeeper, code signing, and app bundle integrity are different from Windows.
+Windows is the verified path. macOS support is experimental until tested on real Mac hardware.
+
+A production macOS release should use a signed and notarized `.app`/`.dmg` because Gatekeeper, code signing, and app bundle integrity are different from Windows.

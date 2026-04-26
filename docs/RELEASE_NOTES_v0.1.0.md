@@ -10,6 +10,7 @@ Initial Windows MVP.
 - Automatic rebuild when the official Claude Desktop app changes.
 - Desktop shortcut creation.
 - NPM CLI package tarball.
+- Experimental macOS NPM runner.
 - English and Hebrew documentation.
 - Security notes and threat model.
 
@@ -17,16 +18,16 @@ Initial Windows MVP.
 
 ```text
 ClaudeDesktopRTL.exe
-SHA256: B60C47129F1573B3F3BC6D2324B75F908EFF38051239A77920D8C2B6C5B9130C
+SHA256: A22FC1CADD415D33D6DEFEB354E44E08CA302FDC89A222484450818CA0370040
 
 claude-desktop-rtl-0.1.0.tgz
-SHA256: 785AAD9090E51DDADF039BC4E919E512E9D977B7956F821B8253EA2CA5C90721
+SHA256: A2B9F7564312F62E4367BDA5704FE93920EAC969BB99420A091B244F235F35E9
 ```
 
 ## Known Limitations
 
-- Windows only.
+- Windows EXE is verified. macOS NPM runner is experimental and not yet verified on real Mac hardware.
 - Unsigned executable.
 - No MSI yet.
-- No macOS build yet.
+- No signed/notarized macOS `.app`/`.dmg` yet.
 - The patch may need updates when Claude Desktop changes its internal ASAR layout.

@@ -39,6 +39,12 @@ From `npm-package/claude-desktop-rtl`:
 npm publish --access public
 ```
 
+Or use the manual GitHub Actions workflow after adding the `NPM_TOKEN` repository secret:
+
+```powershell
+gh workflow run npm-publish.yml
+```
+
 Before publishing, verify package contents:
 
 ```powershell
@@ -56,7 +62,9 @@ MSI is not part of this MVP. Recommended future path:
 
 ## macOS
 
-macOS requires a separate implementation:
+The repository includes an experimental NPM-based macOS runner. It is not a production macOS distribution yet.
+
+Production macOS distribution still requires:
 
 - `.app` bundle wrapper.
 - `.dmg` or `.pkg` installer.
@@ -64,4 +72,4 @@ macOS requires a separate implementation:
 - Notarization.
 - Quarantine handling.
 
-Do not reuse the Windows patcher without a separate macOS security review.
+Do not promote macOS from experimental to supported before testing it on real Mac hardware.

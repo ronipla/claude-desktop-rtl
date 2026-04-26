@@ -73,6 +73,17 @@ Mitigation:
 - The runner rebuilds when the official app changes.
 - Release testing should include the latest Claude Desktop version.
 
+### Experimental macOS Runner
+
+The macOS path copies `Claude.app` to `~/Applications/Claude Desktop RTL.app`, patches the copied ASAR, removes quarantine metadata where possible, and ad-hoc signs the copied app.
+
+Mitigation:
+
+- Keep macOS marked experimental until tested on real Mac hardware.
+- Do not claim enterprise readiness without Apple Developer ID signing and notarization.
+- Prefer a signed and notarized `.dmg` before recommending workplace installation.
+- Keep the design copy-based; do not patch the official `Claude.app` in place.
+
 ## Reporting Security Issues
 
 Open a private security advisory on GitHub if available, or contact the maintainer privately before publishing exploit details.

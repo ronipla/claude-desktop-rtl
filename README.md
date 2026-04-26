@@ -1,6 +1,6 @@
 # Claude Desktop RTL
 
-Claude Desktop RTL is a Windows MVP that launches Claude Desktop with an injected RTL/BiDi rendering fix for Hebrew mixed with English.
+Claude Desktop RTL launches Claude Desktop with an injected RTL/BiDi rendering fix for Hebrew mixed with English.
 
 It is not an Anthropic product and is not affiliated with Anthropic. It does not ship Claude Desktop or modify the official installation in `C:\Program Files\WindowsApps`.
 
@@ -26,7 +26,7 @@ The current MVP artifact is:
 
 ```text
 dist/ClaudeDesktopRTL.exe
-SHA256: B60C47129F1573B3F3BC6D2324B75F908EFF38051239A77920D8C2B6C5B9130C
+SHA256: A22FC1CADD415D33D6DEFEB354E44E08CA302FDC89A222484450818CA0370040
 ```
 
 Windows may show a SmartScreen warning because the executable is not code-signed yet.
@@ -42,7 +42,7 @@ claude-rtl run
 
 After publishing to npm:
 
-```powershell
+```bash
 npx claude-desktop-rtl run
 ```
 
@@ -102,10 +102,24 @@ Then it runs `ClaudeDesktopRTL-Portable.ps1`, which:
 
 The official Claude Desktop installation is not changed.
 
+## macOS Experimental MVP
+
+The NPM package now includes an experimental macOS runner:
+
+```bash
+npx claude-desktop-rtl run
+```
+
+On macOS it tries to copy `Claude.app` to `~/Applications/Claude Desktop RTL.app`, patch the copied `Contents/Resources/app.asar`, ad-hoc sign the copy, and launch it.
+
+This path is not verified on a real Mac yet. See [docs/MACOS.md](docs/MACOS.md).
+
 ## Documentation
 
 - Hebrew README: [README.he.md](README.he.md)
 - Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Distribution: [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md)
+- macOS: [docs/MACOS.md](docs/MACOS.md)
 - Testing: [docs/TESTING.md](docs/TESTING.md)
 - Security: [docs/SECURITY.md](docs/SECURITY.md)
 - Threat model: [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md)
@@ -113,8 +127,8 @@ The official Claude Desktop installation is not changed.
 
 ## Current Limitations
 
-- Windows MVP only.
+- Windows EXE is verified. macOS NPM path is experimental and not yet verified on real hardware.
 - The executable is not code-signed yet.
 - MSI is not built yet.
-- macOS requires a separate `.app`/`.dmg` implementation because Gatekeeper, signing, app bundle layout, and quarantine behavior are different.
+- A proper macOS `.app`/`.dmg` still requires Developer ID signing and notarization.
 - The patch is tied to Claude Desktop's current Electron/ASAR layout and may need updates when Claude changes its internal build.

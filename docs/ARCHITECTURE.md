@@ -6,9 +6,11 @@
 - `ClaudeDesktopRTL-Portable.ps1`: Runtime orchestrator. Finds Claude, copies it, patches it, creates a shortcut, and launches it.
 - `Patch-Claude-Asar-RTL.ps1`: Binary-safe ASAR patcher. Replaces the existing Electron `insertCSS` payload and updates the affected ASAR file integrity hash.
 - `Patch-Claude-Exe-AsarIntegrity.ps1`: Updates the copied `Claude.exe` `Integrity/ElectronAsar` Windows resource to match the patched ASAR header hash.
-- `npm-package/claude-desktop-rtl`: NPM CLI wrapper around the same PowerShell runner.
+- `npm-package/claude-desktop-rtl`: NPM CLI wrapper. It dispatches to the Windows PowerShell runner on Windows and to the experimental JavaScript macOS runner on macOS.
+- `npm-package/claude-desktop-rtl/lib/patch-asar.js`: Shared JavaScript ASAR patcher used by the macOS runner.
+- `npm-package/claude-desktop-rtl/macos/claude-desktop-rtl-mac.js`: Experimental macOS runner that copies, patches, ad-hoc signs, and launches a per-user Claude app copy.
 
-## Runtime Flow
+## Windows Runtime Flow
 
 ```text
 User
@@ -64,3 +66,27 @@ ClaudeDesktopRTL
 ```
 
 It is deleted and recreated on each run.
+
+## macOS Experimental Runtime Flow
+
+```text
+User
+  |
+  v
+npx claude-desktop-rtl run
+  |
+  v
+npm-package/claude-desktop-rtl/bin/claude-desktop-rtl.js
+  |
+  v
+macos/claude-desktop-rtl-mac.js
+  |
+  +--> find Claude.app
+  +--> copy official app to ~/Applications/Claude Desktop RTL.app
+  +--> patch copied Contents/Resources/app.asar
+  +--> remove quarantine metadata where possible
+  +--> ad-hoc sign copied app
+  +--> launch copied app with open -n
+```
+
+macOS support is intentionally implemented through NPM first because it avoids shipping a half-finished `.dmg`. A production macOS release should become a signed and notarized `.app`/`.dmg`.

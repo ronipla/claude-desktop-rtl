@@ -51,25 +51,33 @@ if (!commands.has(command)) {
   process.exit(2);
 }
 
-if (process.platform !== "win32") {
-  console.error("Claude Desktop RTL NPM MVP currently supports Windows only. macOS packaging is a separate build target.");
+if (process.platform !== "win32" && process.platform !== "darwin") {
+  console.error("Claude Desktop RTL currently supports Windows and experimental macOS only.");
   process.exit(1);
 }
 
-const script = path.resolve(__dirname, "..", "windows", "ClaudeDesktopRTL-Portable.ps1");
-const ps = process.env.ComSpec ? "powershell.exe" : "powershell";
-const result = spawnSync(ps, [
-  "-NoProfile",
-  "-ExecutionPolicy",
-  "Bypass",
-  "-File",
-  script,
-  "-Mode",
-  command
-], {
-  stdio: "inherit",
-  windowsHide: false
-});
+let result;
+if (process.platform === "win32") {
+  const script = path.resolve(__dirname, "..", "windows", "ClaudeDesktopRTL-Portable.ps1");
+  const ps = process.env.ComSpec ? "powershell.exe" : "powershell";
+  result = spawnSync(ps, [
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    script,
+    "-Mode",
+    command
+  ], {
+    stdio: "inherit",
+    windowsHide: false
+  });
+} else {
+  const script = path.resolve(__dirname, "..", "macos", "claude-desktop-rtl-mac.js");
+  result = spawnSync(process.execPath, [script, command], {
+    stdio: "inherit"
+  });
+}
 
 if (result.error) {
   console.error(result.error.message);

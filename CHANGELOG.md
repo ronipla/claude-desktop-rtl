@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Added GitHub Actions workflows for build, release, and NPM publishing.
+- Added an experimental macOS NPM runner.
+- Added shared JavaScript ASAR patching for the macOS path.
+- Added distribution and macOS documentation.
+
 ## 0.1.0
 
 - Added native Windows launcher.
