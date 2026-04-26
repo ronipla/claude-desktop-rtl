@@ -27,8 +27,8 @@ Run the E2E checklist in `docs/TESTING.md`.
 After GitHub authentication is configured:
 
 ```powershell
-gh repo create ronipla/claude-desktop-rtl --public --source . --remote origin --push
-gh release create v0.1.0 .\dist\ClaudeDesktopRTL.exe .\dist\claude-desktop-rtl-0.1.0.tgz --title "Claude Desktop RTL v0.1.0" --notes-file .\docs\RELEASE_NOTES_v0.1.0.md
+gh auth login
+.\Publish-GitHub.ps1
 ```
 
 ## NPM Publish
