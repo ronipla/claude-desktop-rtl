@@ -1,0 +1,32 @@
+{
+  "name": "claude-desktop-rtl",
+  "version": "0.1.0",
+  "description": "Run Claude Desktop with an injected RTL/BiDi rendering fix for Hebrew mixed with English.",
+  "license": "MIT",
+  "bin": {
+    "claude-rtl": "./bin/claude-desktop-rtl.js",
+    "claude-desktop-rtl": "./bin/claude-desktop-rtl.js"
+  },
+  "files": [
+    "bin",
+    "windows",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node ./bin/claude-desktop-rtl.js run",
+    "status": "node ./bin/claude-desktop-rtl.js status",
+    "install-rtl": "node ./bin/claude-desktop-rtl.js install",
+    "reset": "node ./bin/claude-desktop-rtl.js reset"
+  },
+  "keywords": [
+    "claude",
+    "desktop",
+    "rtl",
+    "bidi",
+    "hebrew",
+    "electron"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

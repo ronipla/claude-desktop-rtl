@@ -1,0 +1,26 @@
+# Build scratch
+build-*/
+*.obj
+*.res
+*.pdb
+*.ilk
+
+# Local Claude copies and patched vendor binaries
+Claude-Injected*/
+Claude-Patched*/
+*.asar
+*.asar.*
+
+# Logs and local state
+*.log
+source.marker
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep release artifacts intentionally committed for the MVP.
+!dist/ClaudeDesktopRTL.exe
+!dist/claude-desktop-rtl-0.1.0.tgz
